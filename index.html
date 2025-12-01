@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel Albertio | Developer & UX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Custom Colors based on "Tech-Inspired Serenity" palette */
+        .bg-primary { background-color: #2C3E50; }
+        .text-primary { color: #2C3E50; }
+        .bg-accent { background-color: #3498DB; }
+        .text-accent { color: #3498DB; }
+        .bg-neutral { background-color: #ECF0F1; }
+        .text-highlight { color: #2ECC71; }
+
+        /* Custom Fonts */
+        .font-heading { font-family: 'Montserrat', sans-serif; }
+        .font-body { font-family: 'Open Sans', sans-serif; }
+
+        /* Enhanced Project Card Hover Animation */
+        .project-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .project-card:hover {
+            transform: translateY(-8px); /* Deeper lift */
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25); /* Stronger shadow */
+            border-bottom: 4px solid #3498DB; /* Accent line */
+        }
+        
+        /* Fade-In Animation for Content */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        /* Hero Text Specific Animation (Slightly more dramatic) */
+        @keyframes heroSlideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-heroSlideIn {
+            animation: heroSlideIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        /* Initial state for content transition */
+        .content-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .content-section.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Logo Styling for Picture */
+        .logo-image {
+            width: 32px; /* Small size for nav bar */
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #3498DB;
+            transition: transform 0.3s;
+        }
+        .logo-image:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero Image Container (Larger and left-aligned for desktop) */
+        .hero-image-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid #3498DB;
+            box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem; /* Mobile spacing */
+        }
+        @media (min-width: 1024px) {
+            .hero-image-container {
+                width: 250px;
+                height: 250px;
+                margin-bottom: 0; /* No margin needed on desktop */
+            }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2C3E50',
+                        accent: '#3498DB',
+                        neutral: '#ECF0F1',
+                        highlight: '#2ECC71',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-primary min-h-screen">
+
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="images/albertio.jpg" alt="Samuel Albertio Logo" class="logo-image" title="Samuel Albertio">
+                <h1 class="font-heading text-xl md:text-2xl font-bold text-primary">SAMUEL ALBERTIO <span class="text-accent">| Dev & UX</span></h1>
+            </div>
+
+            <button id="menu-button" class="sm:hidden text-primary text-2xl p-2" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav id="desktop-nav" class="hidden sm:block">
+                <ul class="flex space-x-4">
+                    <li><button id="nav-home" class="nav-button px-4 py-2 rounded-lg font-heading font-medium transition-all duration-300 active-nav" onclick="showSection('home')">Home</button></li>
+                    <li><button id="nav-portfolio" class="nav-button px-4 py-2 rounded-lg font-heading font-medium transition-all duration-300" onclick="showSection('portfolio')">Portfolio</button></li>
+                    <li><button id="nav-contact" class="nav-button px-4 py-2 rounded-lg font-heading font-medium transition-all duration-300" onclick="showSection('contact')">Contact</button></li>
+                </ul>
+            </nav>
+        </div>
+        
+        <nav id="mobile-menu" class="hidden sm:hidden bg-primary/95 shadow-md py-2 transition-all duration-300">
+            <ul class="flex flex-col text-center">
+                <li><button id="mobile-nav-home" class="nav-button block w-full py-3 text-white font-heading font-medium transition-all duration-300" onclick="showSection('home'); toggleMenu()">Home</button></li>
+                <li><button id="mobile-nav-portfolio" class="nav-button block w-full py-3 text-white font-heading font-medium transition-all duration-300" onclick="showSection('portfolio'); toggleMenu()">Portfolio</button></li>
+                <li><button id="mobile-nav-contact" class="nav-button block w-full py-3 text-white font-heading font-medium transition-all duration-300" onclick="showSection('contact'); toggleMenu()">Contact</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <section id="home" class="content-section active animate-fadeIn">
+            <div class="bg-primary text-white p-10 md:p-16 rounded-2xl shadow-xl mb-12 flex flex-col lg:flex-row items-center lg:space-x-12">
+                
+                <div class="hero-image-container flex-shrink-0">
+                    <img src="images/albertio.jpg" alt="Professional Headshot" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="text-center lg:text-left animate-heroSlideIn">
+                    <p class="text-accent font-heading text-lg mb-2">Hello, I'm Samuel</p>
+                    <h2 class="font-heading text-4xl md:text-6xl font-extrabold leading-tight mb-6">Crafting <span class="text-highlight">Seamless</span> Digital Experiences</h2>
+                    <p class="text-neutral text-lg md:text-xl max-w-3xl mb-8">Full-Stack Developer & UI/UX Designer passionate about intuitive web applications and accessible user interfaces.</p>
+                    <button onclick="showSection('portfolio')" class="bg-accent text-white font-heading font-bold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105">
+                        Explore My Work <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fadeIn">
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg">
+                    <h3 class="font-heading text-3xl font-bold mb-4 border-b-2 border-accent/30 pb-2">About Me / Creative Resume Snapshot</h3>
+                    <p class="text-gray-600 mb-6">I specialize in writing clean, performant code (React, Node.js) and applying user-centered design principles (Figma, user research) to solve real-world problems.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="flex items-center space-x-3 text-primary">
+                            <i class="fa-solid fa-code text-accent text-xl"></i>
+                            <span class="font-medium">Web Development</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-primary">
+                            <i class="fa-solid fa-object-ungroup text-accent text-xl"></i>
+                            <span class="font-medium">UI/UX Design</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-primary">
+                            <i class="fa-solid fa-users text-accent text-xl"></i>
+                            <span class="font-medium">Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-accent text-white p-8 rounded-2xl shadow-lg flex flex-col justify-center">
+                    <blockquote class="text-xl font-medium italic border-l-4 border-white pl-4">
+                        "Design is not just what it looks like and feels like. Design is how it works."
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="content-section">
+            <h2 class="font-heading text-4xl font-extrabold text-primary mb-8 border-b-4 border-accent pb-2 animate-fadeIn">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="project-card bg-white p-6 rounded-xl shadow-lg transition-all duration-300 animate-fadeIn">
+                    <div class="bg-primary/10 rounded-lg h-40 mb-4 flex items-center justify-center text-accent text-6xl overflow-hidden">
+                        <img src="images/OAG.png" alt="OAG App Mockup" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Ottawa Art Gallery Tour App</h3>
+                    <p class="text-sm text-gray-600 mb-4">A collaborative UI/UX redesign project focused on enhancing tour usability, accessibility, and overall user engagement for museum visitors.</p>
+                    
+                    <h4 class="font-bold text-sm text-primary mb-1">Tools Used:</h4>
+                    <div class="flex space-x-3 text-2xl mb-4">
+                        <i class="fa-brands fa-figma text-orange-500" title="Figma"></i>
+                        <i class="fa-solid fa-users text-blue-400" title="User Research"></i>
+                        <i class="fa-solid fa-drafting-compass text-gray-500" title="Prototyping"></i>
+                    </div>
+
+                    <p class="font-medium text-sm text-primary mb-4">Skills: UI/UX Design, User Research, Figma, Collaboration</p>
+                    <div class="flex space-x-3">
+                        <a href="https://www.figma.com/proto/OupIEXTRFXbUTWw7vEI49L/Mid-fi---hi-fi?node-id=2014-4723&t=HnJtSemLGOLj9CnL-0&scaling=scale-down&content-scaling=fixed&page-id=279%3A2033&starting-point-node-id=2014%3A4723" target="_blank" class="text-white bg-accent font-medium py-2 px-4 rounded-full text-sm hover:bg-primary transition-colors duration-300">
+                            View Prototype <i class="fa-brands fa-figma ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white p-6 rounded-xl shadow-lg transition-all duration-300 animate-fadeIn" style="animation-delay: 0.1s;">
+                    <div class="bg-primary/10 rounded-lg h-40 mb-4 flex items-center justify-center text-accent text-6xl overflow-hidden">
+                        <img src="images/w..png" alt="UI Challenge Mockup" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Responsive UI Challenge</h3>
+                    <p class="text-sm text-gray-600 mb-4">An advanced Frontend Mentor challenge showcasing mastery in responsive web design, semantic HTML, and modern CSS practices (Tailwind/Sass).</p>
+                    
+                    <h4 class="font-bold text-sm text-primary mb-1">Tools Used:</h4>
+                    <div class="flex space-x-3 text-2xl mb-4">
+                        <i class="fa-brands fa-html5 text-orange-600" title="HTML5"></i>
+                        <i class="fa-brands fa-css3-alt text-blue-600" title="CSS3"></i>
+                        <i class="fa-solid fa-wind text-cyan-400" title="Tailwind CSS"></i>
+                        <i class="fa-brands fa-github text-gray-800" title="Git/GitHub"></i>
+                    </div>
+
+                    <p class="font-medium text-sm text-primary mb-4">Skills: HTML5, Tailwind CSS, Responsive Design, Git</p>
+                    <div class="flex space-x-3">
+                        <a href="https://albertio0195.github.io/mtm6407-frontend-mentor-your-github-albertio0195/" target="_blank" class="text-white bg-highlight font-medium py-2 px-4 rounded-full text-sm hover:bg-primary transition-colors duration-300">
+                            View Live Site <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                        </a>
+                        <a href="#" target="_blank" class="text-primary border border-primary font-medium py-2 px-4 rounded-full text-sm hover:bg-primary hover:text-white transition-colors duration-300">
+                            View Code <i class="fa-brands fa-github ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white p-6 rounded-xl shadow-lg transition-all duration-300 animate-fadeIn" style="animation-delay: 0.2s;">
+                    <div class="bg-primary/10 rounded-lg h-40 mb-4 flex items-center justify-center text-accent text-6xl overflow-hidden">
+                        <img src="images/solar.png" alt="Solar Website Mockup" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Solar Energy Landing Page</h3>
+                    <p class="text-sm text-gray-600 mb-4">A marketing and lead generation website focused on modern, clean design and high conversion rates for a renewable energy client.</p>
+                    
+                    <h4 class="font-bold text-sm text-primary mb-1">Tools Used:</h4>
+                    <div class="flex space-x-3 text-2xl mb-4">
+                        <i class="fa-brands fa-html5 text-orange-600" title="HTML5"></i>
+                        <i class="fa-brands fa-css3-alt text-blue-600" title="CSS3"></i>
+                        <i class="fa-brands fa-js-square text-yellow-500" title="JavaScript"></i>
+                    </div>
+
+                    <p class="font-medium text-sm text-primary mb-4">Skills: HTML/CSS, JavaScript, Responsive Design, Marketing</p>
+                    <div class="flex space-x-3">
+                        <a href="https://albertio0195.github.io/solarwebsite/" target="_blank" class="text-white bg-highlight font-medium py-2 px-4 rounded-full text-sm hover:bg-primary transition-colors duration-300">
+                            View Live Site <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                        </a>
+                        <a href="https://github.com/albertio0195/solarwebsite.git" target="_blank" class="text-primary border border-primary font-medium py-2 px-4 rounded-full text-sm hover:bg-primary hover:text-white transition-colors duration-300">
+                            View Code <i class="fa-brands fa-github ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="bg-neutral p-10 md:p-12 rounded-2xl shadow-xl max-w-2xl mx-auto animate-fadeIn">
+                <h2 class="font-heading text-4xl font-extrabold text-primary mb-4">Let's Connect</h2>
+                <p class="text-gray-700 text-lg mb-8">I'm currently seeking collaborative opportunities and new projects. Feel free to reach out—I'm always open to discussing design and development work!</p>
+                
+                <a href="mailto:albertiosamuel420@gmail.com" class="inline-block bg-accent text-white font-heading font-bold py-3 px-8 rounded-full shadow-lg hover:bg-primary transition-all duration-300 transform hover:scale-105 mb-8">
+                    <i class="fa-solid fa-envelope mr-2"></i> Say Hello via Email
+                </a>
+                
+                <p class="text-sm text-gray-500 mb-6">Email: <span class="text-primary font-semibold">albertiosamuel420@gmail.com</span></p>
+
+                <div class="flex space-x-6">
+                    <a href="https://github.com/dashboard" target="_blank" class="text-primary hover:text-accent transition-colors duration-300 text-3xl">
+                        <i class="fa-brands fa-github" title="GitHub"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/samuel-albertio-2b93b8318/" target="_blank" class="text-primary hover:text-accent transition-colors duration-300 text-3xl">
+                        <i class="fa-brands fa-linkedin-in" title="LinkedIn"></i>
+                    </a>
+                    <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:92018f89-d03f-4b69-a60b-05dcca9a1a92" target="_blank" class="text-primary hover:text-accent transition-colors duration-300 text-3xl">
+                        <i class="fa-solid fa-file-pdf" title="Download Resume (PDF)"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-primary text-neutral text-center py-6 mt-12">
+        <p class="text-sm">&copy; 2025 Samuel Albertio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Global function to show/hide content sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the requested section with animation
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('animate-fadeIn'); 
+                void targetSection.offsetWidth; // Trigger reflow to restart animation
+                
+                setTimeout(() => {
+                    targetSection.classList.add('active', 'animate-fadeIn');
+                }, 10);
+            }
+
+            // Update active state in navigation (Desktop)
+            document.querySelectorAll('#desktop-nav .nav-button').forEach(button => {
+                button.classList.remove('bg-accent', 'text-white');
+                button.classList.add('text-primary', 'hover:text-accent');
+            });
+
+            const activeNavButton = document.getElementById(`nav-${sectionId}`);
+            if (activeNavButton) {
+                activeNavButton.classList.remove('text-primary', 'hover:text-accent');
+                activeNavButton.classList.add('bg-accent', 'text-white');
+            }
+            
+            // Update active state in navigation (Mobile)
+            document.querySelectorAll('#mobile-menu .nav-button').forEach(button => {
+                button.classList.remove('bg-accent', 'text-white');
+                button.classList.add('text-white', 'hover:bg-primary');
+            });
+
+            const activeMobileNavButton = document.getElementById(`mobile-nav-${sectionId}`);
+            if (activeMobileNavButton) {
+                activeMobileNavButton.classList.remove('text-white', 'hover:bg-primary');
+                activeMobileNavButton.classList.add('bg-accent', 'text-white');
+            }
+        }
+        
+        // New function to toggle the mobile menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Initialize to show the home page and set active nav link
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
